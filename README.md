@@ -8,6 +8,7 @@ Homebrew casks for apps published under
 | Cask | App | Requires |
 | --- | --- | --- |
 | `dhol` | [Dhol](https://github.com/steelbrain/dhol.app), a menu bar dictation app that transcribes speech on your Mac | Apple silicon, macOS 14 or later |
+| `hum` | [Hum](https://github.com/steelbrain/hum), a menu bar player for YouTube Music | macOS 26 or later |
 | `lemurcam` | [LemurCam](https://lemur.cam/), a virtual webcam for RTSP and ONVIF IP cameras ([source](https://github.com/steelbrain/LemurCam)) | macOS 14 or later |
 | `rdpeek` | [RDPeek](https://rdpeek.com/), a native macOS remote desktop client ([source](https://github.com/steelbrain/RDPeek)) | macOS 14 or later |
 
@@ -15,6 +16,7 @@ Homebrew casks for apps published under
 
 ```sh
 brew install --cask steelbrain/tap/dhol
+brew install --cask steelbrain/tap/hum
 brew install --cask steelbrain/tap/lemurcam
 brew install --cask steelbrain/tap/rdpeek
 ```
@@ -42,6 +44,16 @@ settings, including its dictation shortcut, and the 2.5 GB speech model
 it downloaded to `~/.cache/huggingface/hub` on first launch. Another app
 that uses the same model (`mlx-community/parakeet-tdt-0.6b-v3`) will
 download it again.
+
+### Hum
+
+Choose Sign Out… from Hum's menu before uninstalling. That removes your
+YouTube Music session from your login Keychain, which `brew uninstall`
+can't reach. If Hum is already gone, delete the "Hum — YouTube Music
+session" item with Keychain Access.
+
+`brew uninstall --zap --cask steelbrain/tap/hum` also deletes Hum's
+settings, its saved queue and its caches.
 
 ### LemurCam
 

@@ -20,6 +20,10 @@ require for casks outside Homebrew's own taps.
   `v0.1.0`) carries a signed, notarized `Dhol.zip` with `Dhol.app` at its
   top level. The repository has no website, so the cask's `homepage` is
   the GitHub repository.
+- `Casks/hum.rb` — [Hum](https://github.com/steelbrain/hum). Each Hum
+  release `v<version>` on GitHub (three-part versions, such as `v0.1.0`)
+  carries a signed, notarized `Hum.zip` with `Hum.app` at its top level.
+  Like Dhol, it has no website, so its `homepage` is the repository.
 - `Casks/lemurcam.rb` — [LemurCam](https://github.com/steelbrain/LemurCam).
   Each LemurCam release `v<version>` on GitHub (two-part versions, such as
   `v1.6`) carries a signed, notarized `LemurCam.zip` with `LemurCam.app`
@@ -39,13 +43,15 @@ it lands there.
    then `shasum -a 256 RDPeek.zip`. Do this in a fresh, empty directory.
    For LemurCam the asset is
    `https://github.com/steelbrain/LemurCam/releases/download/v<version>/LemurCam.zip`,
-   and for Dhol it is
-   `https://github.com/steelbrain/dhol.app/releases/download/v<version>/Dhol.zip`.
+   for Dhol it is
+   `https://github.com/steelbrain/dhol.app/releases/download/v<version>/Dhol.zip`,
+   and for Hum it is
+   `https://github.com/steelbrain/hum/releases/download/v<version>/Hum.zip`.
 2. Set `version` and `sha256` in the cask. The `url` interpolates
    `version`; don't hardcode it.
 3. Keep `depends_on macos:` equal to the app's minimum macOS. For RDPeek,
    LemurCam and Dhol that is `deploymentTarget` in their `project.yml`
-   (14.0, `:sonoma`).
+   (14.0, `:sonoma`). For Hum it is 26.0, `:tahoe`.
    Write the bare symbol (`depends_on macos: :sonoma`); `brew style`
    rejects the `">= :sonoma"` form.
    Dhol also keeps `depends_on arch: :arm64`: its speech recognition runs
@@ -79,6 +85,14 @@ it lands there.
   `brew generate-zap` also reports `com.apple.PressAndHold` ("dHold"
   matches "dhol") and `com.steelbrain.dhol` paths left by pre-release
   builds; leave both out.
+- Hum's bundle identifier is `ai.aneesiqbal.Hum`, with a capital H. It is
+  sandboxed, so everything it writes, including its WebKit data, is in
+  `~/Library/Containers/ai.aneesiqbal.Hum`; macOS also creates
+  `~/Library/Application Scripts/ai.aneesiqbal.Hum` for it. Zap those two.
+  Its YouTube Music session is a login Keychain item that Sign Out
+  deletes. `brew generate-zap` also reports Quick Look thumbnail
+  extensions ("tHUMbnail" matches "Hum") and `com.steelbrain.Hum` paths
+  left by pre-release builds; leave both out.
 - LemurCam installs a camera system extension, and its Settings can
   install a privileged helper and a microphone driver in
   `/Library/Audio/Plug-Ins/HAL`. The app installs, updates and removes
@@ -86,8 +100,8 @@ it lands there.
   `uninstall` on every `brew upgrade` too, which would remove the
   microphone each time the app updates.
 - Don't add `auto_updates true` unless the app ships its own updater.
-  RDPeek, LemurCam and Dhol have none, so `brew upgrade` is how users get
-  new versions.
+  RDPeek, LemurCam, Dhol and Hum have none, so `brew upgrade` is how
+  users get new versions.
 - Only ship signed, notarized builds. Never add quarantine removal or
   `--no-quarantine` advice.
 
@@ -130,7 +144,7 @@ brew untrust --tap "$PWD"
   owner's unneeded formulae, even when the cask isn't installed.
 - Delete the downloaded zip and Homebrew's cached copy
   (`~/Library/Caches/Homebrew/downloads/*--RDPeek.zip`,
-  `*--LemurCam.zip`, `*--Dhol.zip`) when done.
+  `*--LemurCam.zip`, `*--Dhol.zip`, `*--Hum.zip`) when done.
 
 ## Git Conventions
 
