@@ -1,6 +1,6 @@
 cask "dhol" do
-  version "0.1.0"
-  sha256 "a85796933166baccb5537e70787dd39eb11f7e6b64b1aeab3dc463732717416a"
+  version "0.1.1"
+  sha256 "3137fccabba40c70c8d16665a85203334f983faf1896d3f89cf1df9f540a2f46"
 
   url "https://github.com/steelbrain/dhol.app/releases/download/v#{version}/Dhol.zip"
   name "Dhol"
