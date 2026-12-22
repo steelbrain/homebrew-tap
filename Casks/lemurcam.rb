@@ -1,6 +1,6 @@
 cask "lemurcam" do
-  version "1.7"
-  sha256 "60dc61f8395adb4c946d3ff16478dae8ec298ff93c98285efe440162b5ed8010"
+  version "1.8"
+  sha256 "b609d42402345a56747d3ec0af9efd51bd317118de0cf559c3229dad4a8074f8"
 
   url "https://github.com/steelbrain/LemurCam/releases/download/v#{version}/LemurCam.zip"
   name "LemurCam"
