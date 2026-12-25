@@ -1,6 +1,6 @@
 cask "rdpeek" do
-  version "1.4.0"
-  sha256 "87511b9ed3440fb7451a2dc1db090c3c0fb774d4df66eb3728a0ab6d8d0fe754"
+  version "1.5.0"
+  sha256 "7e972ec4fc69532dff3d133996e7ad4b7fd792d0c72f6a03ed8418b55a6d010d"
 
   url "https://github.com/steelbrain/RDPeek/releases/download/v#{version}/RDPeek.zip"
   name "RDPeek"
@@ -17,6 +17,8 @@ cask "rdpeek" do
   app "RDPeek.app"
 
   zap trash: [
+    "~/Library/Application Scripts/ai.aneesiqbal.rdpeek",
+    "~/Library/Containers/ai.aneesiqbal.rdpeek",
     "~/Library/Preferences/ai.aneesiqbal.rdpeek.plist",
     "~/Library/Saved Application State/ai.aneesiqbal.rdpeek.savedState",
   ]

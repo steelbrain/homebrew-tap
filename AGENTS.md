@@ -65,9 +65,11 @@ it lands there.
 - `desc` must not start with an article or the app's name, and must not
   mention the platform (no "macOS", "Mac").
 - `zap` lists only paths the app writes. RDPeek's bundle identifier is
-  `ai.aneesiqbal.rdpeek`, and it is not sandboxed, so its data is under
-  `~/Library`, not `~/Library/Containers`. LemurCam's bundle identifier
-  is `cam.lemur.app`; it is not sandboxed either, and it also writes to
+  `ai.aneesiqbal.rdpeek`. It is sandboxed since 1.5.0, so its data is in
+  `~/Library/Containers/ai.aneesiqbal.rdpeek`, and macOS also creates
+  `~/Library/Application Scripts/ai.aneesiqbal.rdpeek` for it. Keep the
+  paths under `~/Library` that 1.4.0 and older wrote. LemurCam's bundle
+  identifier is `cam.lemur.app`; it is not sandboxed, and it also writes to
   its app group `2KG9772KH6.cam.lemur.app` (`~/Library/Group Containers`
   and `~/Library/Application Scripts`). `zap` cannot remove Keychain
   items; don't try.
